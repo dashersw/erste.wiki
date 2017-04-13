@@ -1,4 +1,3 @@
- src/components/sidebar/sidebar.js src/components/tab-view/tab-view.js --partial params-table.hbs
 ## Classes
 
 <dl>
@@ -1700,4 +1699,3 @@ The base implementation here removes all event listeners attached to this
 document.
 
 **Kind**: instance method of <code>[TabView](#TabView)</code>
- …/dashersw/erste   master ● 
