@@ -78,39 +78,12 @@ Creates a new [View](#View) instance. Users should subclass this class
 to incorporate their own functionality, as the default View instance
 doesn't provide anything out of the box.
 
-**Example**
-```js
-import {Component} from 'erste';
-
-class ButtonWithLabel extends Component {
-    template() {
-        return `
-        <button-with-label>
-            <h1>Hello world!</h1>
-            <button>Tap me!</button>
-        </button-with-label>
-        `;
-    }
-
-    onTapButton() {
-        this.$('h1').innerText = 'Thanks for the tap!';
-    }
-
-    get events() {
-        return {
-            'tap': {
-                'button': this.onTapButton
-            }
-        }
-    }
-}
-```
 <a name="Component+id"></a>
 
 ### component.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[Component](#Component)</code>
+**Kind**: instance property of [<code>Component</code>](#Component)
 <a name="Component+el"></a>
 
 ### component.el ⇒ <code>HTMLElement</code>
@@ -120,15 +93,15 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[Component](#Component)</code>
+**Kind**: instance property of [<code>Component</code>](#Component)
 <a name="Component+tagExtension_"></a>
 
-### component.tagExtension_()
+### component.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -143,7 +116,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 <a name="Component+$$"></a>
 
 ### component.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -152,7 +125,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -167,7 +140,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -180,7 +153,7 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -200,7 +173,7 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 <a name="Component+template"></a>
 
 ### component.template() ⇒ <code>string</code>
@@ -211,7 +184,7 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 **Example**
 ```js
 template() {
@@ -240,10 +213,10 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[Component](#Component)</code>
+**Kind**: instance method of [<code>Component</code>](#Component)
 <a name="View"></a>
 
-## View ⇐ <code>[Component](#Component)</code>
+## View ⇐ [<code>Component</code>](#Component)
 The default view class for all the views in an erste application. A
 [View](#View) is simply a [Component](#Component) with additional
 convenience features. For example, a [View](#View) renders to `document.body`
@@ -259,9 +232,9 @@ erste requires you to manually instantiate
 all the views in your application.
 
 **Kind**: global class
-**Extends**: <code>[Component](#Component)</code>
+**Extends**: [<code>Component</code>](#Component)
 
-* [View](#View) ⇐ <code>[Component](#Component)</code>
+* [View](#View) ⇐ [<code>Component</code>](#Component)
     * [new View()](#new_View_new)
     * _instance_
         * [.index](#View+index) : <code>number</code>
@@ -288,47 +261,20 @@ Creates a new [View](#View) instance. Users should subclass this class
 to incorporate their own functionality, as the default View instance
 doesn't provide anything out of the box.
 
-**Example**
-```js
-class RootView extends erste.View {
-    template() {
-        return `
-        <root-view>
-            <h1>Hello world!</h1>
-            <button>Click me!</button>
-        </root-view>
-        `;
-    }
-
-    onTapButton() {
-        this.$('h1').innerText = 'Thanks for the tap!';
-    }
-
-    get events() {
-        return {
-            'tap': {
-                'button': this.onTapButton
-            }
-        }
-    }
-}
-
-new RootView().render(); // renders into body.
-```
 <a name="View+index"></a>
 
 ### view.index : <code>number</code>
 View index in z-axis. This is used as the Z-value for initial translate3d
 CSS declaration.
 
-**Kind**: instance property of <code>[View](#View)</code>
+**Kind**: instance property of [<code>View</code>](#View)
 <a name="View+supportsBackGesture"></a>
 
 ### view.supportsBackGesture : <code>boolean</code>
 Determines whether the view should support back gestures to
 go back in history of a [ViewManager](#ViewManager).
 
-**Kind**: instance property of <code>[View](#View)</code>
+**Kind**: instance property of [<code>View</code>](#View)
 <a name="View+hasSidebar"></a>
 
 ### view.hasSidebar : <code>boolean</code>
@@ -336,13 +282,13 @@ Determines whether the view allows swipe / drag gestures to reveal an
 associated sidebar. This lets the view manager orchestrate the touch gestures
 for revealing the sidebar menu.
 
-**Kind**: instance property of <code>[View](#View)</code>
+**Kind**: instance property of [<code>View</code>](#View)
 <a name="Component+id"></a>
 
 ### view.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[View](#View)</code>
+**Kind**: instance property of [<code>View</code>](#View)
 <a name="Component+el"></a>
 
 ### view.el ⇒ <code>HTMLElement</code>
@@ -352,7 +298,7 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[View](#View)</code>
+**Kind**: instance property of [<code>View</code>](#View)
 <a name="View+onActivation"></a>
 
 ### view.onActivation()
@@ -363,16 +309,16 @@ either `pull`ed or set as the current view using
 Subclasses should override this method for tasks that should be done
 when the View is in viewport, such as updating information, etc.
 
-**Kind**: instance method of <code>[View](#View)</code>
+**Kind**: instance method of [<code>View</code>](#View)
 <a name="Component+tagExtension_"></a>
 
-### view.tagExtension_()
+### view.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[View](#View)</code>
-**Overrides**: <code>[tagExtension_](#Component+tagExtension_)</code>
+**Kind**: instance method of [<code>View</code>](#View)
+**Overrides**: [<code>tagExtension\_</code>](#Component+tagExtension_)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -387,7 +333,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[View](#View)</code>
+**Kind**: instance method of [<code>View</code>](#View)
 <a name="Component+$$"></a>
 
 ### view.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -396,7 +342,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[View](#View)</code>
+**Kind**: instance method of [<code>View</code>](#View)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -411,7 +357,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[View](#View)</code>
+**Kind**: instance method of [<code>View</code>](#View)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -424,8 +370,8 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[View](#View)</code>
-**Overrides**: <code>[render](#Component+render)</code>
+**Kind**: instance method of [<code>View</code>](#View)
+**Overrides**: [<code>render</code>](#Component+render)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -445,8 +391,8 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[View](#View)</code>
-**Overrides**: <code>[onAfterRender](#Component+onAfterRender)</code>
+**Kind**: instance method of [<code>View</code>](#View)
+**Overrides**: [<code>onAfterRender</code>](#Component+onAfterRender)
 <a name="Component+template"></a>
 
 ### view.template() ⇒ <code>string</code>
@@ -457,8 +403,8 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[View](#View)</code>
-**Overrides**: <code>[template](#Component+template)</code>
+**Kind**: instance method of [<code>View</code>](#View)
+**Overrides**: [<code>template</code>](#Component+template)
 **Example**
 ```js
 template() {
@@ -487,13 +433,13 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[View](#View)</code>
+**Kind**: instance method of [<code>View</code>](#View)
 <a name="View.WIDTH"></a>
 
 ### View.WIDTH ⇒ <code>number</code>
 Returns the width of the viewport in pixels.
 
-**Kind**: static property of <code>[View](#View)</code>
+**Kind**: static property of [<code>View</code>](#View)
 **Returns**: <code>number</code> - The device width.
 <a name="ViewManager"></a>
 
@@ -512,8 +458,9 @@ Also, each multi-view application should have at least one root
     * [new ViewManager([opt_root])](#new_ViewManager_new)
     * _instance_
         * [.history](#ViewManager+history) : <code>Array.&lt;!View&gt;</code>
-        * [.currentView](#ViewManager+currentView) : <code>[View](#View)</code>
-        * [.getLastViewInHistory()](#ViewManager+getLastViewInHistory) ⇒ <code>[View](#View)</code>
+        * [.currentView](#ViewManager+currentView) : [<code>View</code>](#View)
+        * [.root_](#ViewManager+root_) : [<code>View</code>](#View)
+        * [.getLastViewInHistory()](#ViewManager+getLastViewInHistory) ⇒ [<code>View</code>](#View)
         * [.pull(view, [opt_canGoBack])](#ViewManager+pull)
         * [.canGoBack()](#ViewManager+canGoBack) ⇒ <code>boolean</code>
         * [.push()](#ViewManager+push)
@@ -531,7 +478,7 @@ be present in all multi-view erste applications.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [opt_root] | <code>Element</code> &#124; <code>[View](#View)</code> | Root element for this [ViewManager](#ViewManager). Default is `document.body`. Can also be a [View](#View), in which case the root element will be the [el](#Component+el) of the aforementioned View. In this case, the View instance should be rendered before any view interactions are done via [viewManager.pull](#ViewManager+pull) or other [ViewManager](#ViewManager) methods. |
+| [opt_root] | <code>Element</code> \| [<code>View</code>](#View) | Root element for this [ViewManager](#ViewManager). Default is `document.body`. Can also be a [View](#View), in which case the root element will be the [el](#Component+el) of the aforementioned View. In this case, the View instance should be rendered before any view interactions are done via [viewManager.pull](#ViewManager+pull) or other [ViewManager](#ViewManager) methods. |
 
 <a name="ViewManager+history"></a>
 
@@ -544,16 +491,20 @@ the current view is pushed to this array.
 When it's time to reset the history, all views in history are
 disposed.
 
-**Kind**: instance property of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance property of [<code>ViewManager</code>](#ViewManager)
 <a name="ViewManager+currentView"></a>
 
-### viewManager.currentView : <code>[View](#View)</code>
+### viewManager.currentView : [<code>View</code>](#View)
 Current active view.
 
-**Kind**: instance property of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance property of [<code>ViewManager</code>](#ViewManager)
+<a name="ViewManager+root_"></a>
+
+### viewManager.root\_ : [<code>View</code>](#View)
+**Kind**: instance property of [<code>ViewManager</code>](#ViewManager)
 <a name="ViewManager+getLastViewInHistory"></a>
 
-### viewManager.getLastViewInHistory() ⇒ <code>[View](#View)</code>
+### viewManager.getLastViewInHistory() ⇒ [<code>View</code>](#View)
 Returns the last view in this [ViewManager](#ViewManager)'s
 [history](#ViewManager+history), and null if the
 [history](#ViewManager+history) is empty.
@@ -562,15 +513,15 @@ This may be used to send messages to whatever the previous [View](#View)
 is in the history right before a
 [viewManager.push()](#ViewManager+pull) call.
 
-**Kind**: instance method of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance method of [<code>ViewManager</code>](#ViewManager)
 <a name="ViewManager+pull"></a>
 
 ### viewManager.pull(view, [opt_canGoBack])
-**Kind**: instance method of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance method of [<code>ViewManager</code>](#ViewManager)
 
 | Param | Type | Description |
 | --- | --- | --- |
-| view | <code>[View](#View)</code> | [View](#View) instance to pull into the scene. |
+| view | [<code>View</code>](#View) | [View](#View) instance to pull into the scene. |
 | [opt_canGoBack] | <code>boolean</code> | Whether the [ViewManager](#ViewManager) should keep history so that one can go back to the previous [View](#View). Has a hard-coded transition effect similar to iOS7+. |
 
 <a name="ViewManager+canGoBack"></a>
@@ -579,7 +530,7 @@ is in the history right before a
 Returns true if there is one or more views in history,
 returns false otherwise.
 
-**Kind**: instance method of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance method of [<code>ViewManager</code>](#ViewManager)
 **Returns**: <code>boolean</code> - Whether the view manager can push current view.
 <a name="ViewManager+push"></a>
 
@@ -589,19 +540,19 @@ the [history](#ViewManager+history) is empty.
 
 Has a hard-coded transition effect similar to iOS7+.
 
-**Kind**: instance method of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance method of [<code>ViewManager</code>](#ViewManager)
 <a name="ViewManager+setCurrentView"></a>
 
 ### viewManager.setCurrentView(view, [opt_noDispose])
 Makes a given view the foremost view without animations and with
 disposing previous views in history.
 
-**Kind**: instance method of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance method of [<code>ViewManager</code>](#ViewManager)
 **Noalias**:
 
 | Param | Type | Description |
 | --- | --- | --- |
-| view | <code>[View](#View)</code> | The view to set as the foremost view. |
+| view | [<code>View</code>](#View) | The view to set as the foremost view. |
 | [opt_noDispose] | <code>boolean</code> | Whether to dispose the current view. |
 
 <a name="ViewManager+toggleSidebar"></a>
@@ -610,13 +561,13 @@ disposing previous views in history.
 Toggles the sidebar on or off according to its current state.
 This is to be used for a menu button, for example.
 
-**Kind**: instance method of <code>[ViewManager](#ViewManager)</code>
+**Kind**: instance method of [<code>ViewManager</code>](#ViewManager)
 <a name="ViewManager.State"></a>
 
 ### ViewManager.State : <code>enum</code>
 View manager states.
 
-**Kind**: static enum of <code>[ViewManager](#ViewManager)</code>
+**Kind**: static enum of [<code>ViewManager</code>](#ViewManager)
 **Properties**
 
 | Name | Type | Default |
@@ -630,11 +581,11 @@ View manager states.
 
 <a name="InfiniteScroll"></a>
 
-## InfiniteScroll ⇐ <code>[Component](#Component)</code>
+## InfiniteScroll ⇐ [<code>Component</code>](#Component)
 **Kind**: global class
-**Extends**: <code>[Component](#Component)</code>
+**Extends**: [<code>Component</code>](#Component)
 
-* [InfiniteScroll](#InfiniteScroll) ⇐ <code>[Component](#Component)</code>
+* [InfiniteScroll](#InfiniteScroll) ⇐ [<code>Component</code>](#Component)
     * [new InfiniteScroll([opt_el])](#new_InfiniteScroll_new)
     * [.endOfListText](#InfiniteScroll+endOfListText) : <code>string</code>
     * [.id](#Component+id) ⇒ <code>string</code>
@@ -672,13 +623,13 @@ with the reset() method.
 ### infiniteScroll.endOfListText : <code>string</code>
 Message to show when no more items are available to load.
 
-**Kind**: instance property of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance property of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="Component+id"></a>
 
 ### infiniteScroll.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance property of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="Component+el"></a>
 
 ### infiniteScroll.el ⇒ <code>HTMLElement</code>
@@ -688,7 +639,7 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance property of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="InfiniteScroll+reset"></a>
 
 ### infiniteScroll.reset()
@@ -696,13 +647,13 @@ Resets the component state to default. This should be used to signal
 the end of loading so that this component
 can again check for loading.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="InfiniteScroll+register"></a>
 
 ### infiniteScroll.register(el)
 Registers an element to track its scroll. This can be used for lazily introducing an element to track.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -713,21 +664,21 @@ Registers an element to track its scroll. This can be used for lazily introducin
 ### infiniteScroll.showSpinner()
 Shows spinner during load.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="InfiniteScroll+showEndOfList"></a>
 
 ### infiniteScroll.showEndOfList()
 Shows end of list message if no more items are available.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="Component+tagExtension_"></a>
 
-### infiniteScroll.tagExtension_()
+### infiniteScroll.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -742,7 +693,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="Component+$$"></a>
 
 ### infiniteScroll.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -751,7 +702,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -766,7 +717,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -779,8 +730,8 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
-**Overrides**: <code>[render](#Component+render)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
+**Overrides**: [<code>render</code>](#Component+render)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -800,7 +751,7 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
 <a name="Component+template"></a>
 
 ### infiniteScroll.template() ⇒ <code>string</code>
@@ -811,8 +762,8 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
-**Overrides**: <code>[template](#Component+template)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
+**Overrides**: [<code>template</code>](#Component+template)
 **Example**
 ```js
 template() {
@@ -841,15 +792,15 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[InfiniteScroll](#InfiniteScroll)</code>
-**Overrides**: <code>[dispose](#Component+dispose)</code>
+**Kind**: instance method of [<code>InfiniteScroll</code>](#InfiniteScroll)
+**Overrides**: [<code>dispose</code>](#Component+dispose)
 <a name="NavBar"></a>
 
-## NavBar ⇐ <code>[Component](#Component)</code>
+## NavBar ⇐ [<code>Component</code>](#Component)
 **Kind**: global class
-**Extends**: <code>[Component](#Component)</code>
+**Extends**: [<code>Component</code>](#Component)
 
-* [NavBar](#NavBar) ⇐ <code>[Component](#Component)</code>
+* [NavBar](#NavBar) ⇐ [<code>Component</code>](#Component)
     * [new NavBar([opt_config])](#new_NavBar_new)
     * _instance_
         * [.id](#Component+id) ⇒ <code>string</code>
@@ -874,14 +825,14 @@ Includes back button for back navigation.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [opt_config] | <code>[NavBarOptions](#NavBar.NavBarOptions)</code> | Config parameters to        include things like title. |
+| [opt_config] | [<code>NavBarOptions</code>](#NavBar.NavBarOptions) | Config parameters to        include things like title. |
 
 <a name="Component+id"></a>
 
 ### navBar.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[NavBar](#NavBar)</code>
+**Kind**: instance property of [<code>NavBar</code>](#NavBar)
 <a name="Component+el"></a>
 
 ### navBar.el ⇒ <code>HTMLElement</code>
@@ -891,21 +842,21 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[NavBar](#NavBar)</code>
+**Kind**: instance property of [<code>NavBar</code>](#NavBar)
 <a name="NavBar+onBackButtonTap"></a>
 
 ### navBar.onBackButtonTap()
 Back button tap event handler.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 <a name="Component+tagExtension_"></a>
 
-### navBar.tagExtension_()
+### navBar.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -920,7 +871,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 <a name="Component+$$"></a>
 
 ### navBar.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -929,7 +880,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -944,7 +895,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -957,7 +908,7 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -977,7 +928,7 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 <a name="Component+template"></a>
 
 ### navBar.template() ⇒ <code>string</code>
@@ -988,8 +939,8 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
-**Overrides**: <code>[template](#Component+template)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
+**Overrides**: [<code>template</code>](#Component+template)
 **Example**
 ```js
 template() {
@@ -1018,18 +969,18 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[NavBar](#NavBar)</code>
+**Kind**: instance method of [<code>NavBar</code>](#NavBar)
 <a name="NavBar.NavBarOptions"></a>
 
 ### NavBar.NavBarOptions : <code>Object</code>
-**Kind**: static typedef of <code>[NavBar](#NavBar)</code>
+**Kind**: static typedef of [<code>NavBar</code>](#NavBar)
 <a name="PullToRefresh"></a>
 
-## PullToRefresh ⇐ <code>[Component](#Component)</code>
+## PullToRefresh ⇐ [<code>Component</code>](#Component)
 **Kind**: global class
-**Extends**: <code>[Component](#Component)</code>
+**Extends**: [<code>Component</code>](#Component)
 
-* [PullToRefresh](#PullToRefresh) ⇐ <code>[Component](#Component)</code>
+* [PullToRefresh](#PullToRefresh) ⇐ [<code>Component</code>](#Component)
     * [new PullToRefresh([opt_el])](#new_PullToRefresh_new)
     * [.threshold](#PullToRefresh+threshold) : <code>number</code>
     * [.height](#PullToRefresh+height) : <code>number</code>
@@ -1070,25 +1021,25 @@ reset() method.
 ### pullToRefresh.threshold : <code>number</code>
 Threshold value for the release action. Releases after this threshold will trigger a refresh.
 
-**Kind**: instance property of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance property of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="PullToRefresh+height"></a>
 
 ### pullToRefresh.height : <code>number</code>
 Height of this component. This setting is used to offset the scroll view while refreshing.
 
-**Kind**: instance property of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance property of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="PullToRefresh+arrowOffset"></a>
 
 ### pullToRefresh.arrowOffset : <code>number</code>
 Start position of the arrow. This is adjusted for a spring-like effect.
 
-**Kind**: instance property of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance property of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="Component+id"></a>
 
 ### pullToRefresh.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance property of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="Component+el"></a>
 
 ### pullToRefresh.el ⇒ <code>HTMLElement</code>
@@ -1098,18 +1049,18 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance property of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="PullToRefresh+mappings"></a>
 
 ### pullToRefresh.mappings : <code>enum</code>
-**Kind**: instance enum of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance enum of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="PullToRefresh+onShouldRefresh"></a>
 
 ### pullToRefresh.onShouldRefresh()
 Triggered when the components decides a refresh action. This method should be overridden
 to, for example, display a spinner animation during refresh.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="PullToRefresh+reset"></a>
 
 ### pullToRefresh.reset()
@@ -1117,13 +1068,13 @@ Resets the component state to default. This should be used to signal the
 end of refreshing so that this component
 can again check for pull to refresh.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="PullToRefresh+register"></a>
 
 ### pullToRefresh.register(scrollEl, [containerEl])
 Registers an element to track its scroll. This can be used for lazily introducing an element to track.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1136,15 +1087,15 @@ Registers an element to track its scroll. This can be used for lazily introducin
 If in an appropriate state, checks if the scroll position is right
 and if so triggers a refresh event.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="Component+tagExtension_"></a>
 
-### pullToRefresh.tagExtension_()
+### pullToRefresh.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -1159,7 +1110,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 <a name="Component+$$"></a>
 
 ### pullToRefresh.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -1168,7 +1119,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -1183,7 +1134,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1196,7 +1147,7 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -1216,8 +1167,8 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
-**Overrides**: <code>[onAfterRender](#Component+onAfterRender)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
+**Overrides**: [<code>onAfterRender</code>](#Component+onAfterRender)
 <a name="Component+template"></a>
 
 ### pullToRefresh.template() ⇒ <code>string</code>
@@ -1228,8 +1179,8 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
-**Overrides**: <code>[template](#Component+template)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
+**Overrides**: [<code>template</code>](#Component+template)
 **Example**
 ```js
 template() {
@@ -1258,15 +1209,15 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[PullToRefresh](#PullToRefresh)</code>
-**Overrides**: <code>[dispose](#Component+dispose)</code>
+**Kind**: instance method of [<code>PullToRefresh</code>](#PullToRefresh)
+**Overrides**: [<code>dispose</code>](#Component+dispose)
 <a name="Sidebar"></a>
 
-## Sidebar ⇐ <code>[Component](#Component)</code>
+## Sidebar ⇐ [<code>Component</code>](#Component)
 **Kind**: global class
-**Extends**: <code>[Component](#Component)</code>
+**Extends**: [<code>Component</code>](#Component)
 
-* [Sidebar](#Sidebar) ⇐ <code>[Component](#Component)</code>
+* [Sidebar](#Sidebar) ⇐ [<code>Component</code>](#Component)
     * [.vm](#Sidebar+vm)
     * [.id](#Component+id) ⇒ <code>string</code>
     * [.el](#Component+el) ⇒ <code>HTMLElement</code>
@@ -1285,14 +1236,14 @@ document.
 <a name="Sidebar+vm"></a>
 
 ### sidebar.vm
-**Kind**: instance property of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance property of [<code>Sidebar</code>](#Sidebar)
 **Export**:
 <a name="Component+id"></a>
 
 ### sidebar.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance property of [<code>Sidebar</code>](#Sidebar)
 <a name="Component+el"></a>
 
 ### sidebar.el ⇒ <code>HTMLElement</code>
@@ -1302,20 +1253,20 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance property of [<code>Sidebar</code>](#Sidebar)
 <a name="Sidebar+mappings"></a>
 
 ### sidebar.mappings : <code>enum</code>
 Dom mapping.
 
-**Kind**: instance enum of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance enum of [<code>Sidebar</code>](#Sidebar)
 <a name="Sidebar+onSidebarItemTap"></a>
 
 ### sidebar.onSidebarItemTap(e)
 Dispatches a switch view event to listeners and toggles the sidebar of the view manager that
 is responsible for this sidebar.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1323,17 +1274,17 @@ is responsible for this sidebar.
 
 <a name="Sidebar+template_items"></a>
 
-### sidebar.template_items() ⇒ <code>string</code>
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+### sidebar.template\_items() ⇒ <code>string</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 **Returns**: <code>string</code> - Returns the items for the sidebar.
 <a name="Component+tagExtension_"></a>
 
-### sidebar.tagExtension_()
+### sidebar.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -1348,7 +1299,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 <a name="Component+$$"></a>
 
 ### sidebar.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -1357,7 +1308,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -1372,7 +1323,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1385,7 +1336,7 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -1405,7 +1356,7 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 <a name="Component+template"></a>
 
 ### sidebar.template() ⇒ <code>string</code>
@@ -1416,8 +1367,8 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
-**Overrides**: <code>[template](#Component+template)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
+**Overrides**: [<code>template</code>](#Component+template)
 **Example**
 ```js
 template() {
@@ -1446,14 +1397,14 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[Sidebar](#Sidebar)</code>
+**Kind**: instance method of [<code>Sidebar</code>](#Sidebar)
 <a name="TabView"></a>
 
-## TabView ⇐ <code>[View](#View)</code>
+## TabView ⇐ [<code>View</code>](#View)
 **Kind**: global class
-**Extends**: <code>[View](#View)</code>
+**Extends**: [<code>View</code>](#View)
 
-* [TabView](#TabView) ⇐ <code>[View](#View)</code>
+* [TabView](#TabView) ⇐ [<code>View</code>](#View)
     * [.views](#TabView+views) : <code>Array.&lt;!View&gt;</code>
     * [.index](#View+index) : <code>number</code>
     * [.supportsBackGesture](#View+supportsBackGesture) : <code>boolean</code>
@@ -1479,21 +1430,21 @@ document.
 <a name="TabView+views"></a>
 
 ### tabView.views : <code>Array.&lt;!View&gt;</code>
-**Kind**: instance property of <code>[TabView](#TabView)</code>
+**Kind**: instance property of [<code>TabView</code>](#TabView)
 <a name="View+index"></a>
 
 ### tabView.index : <code>number</code>
 View index in z-axis. This is used as the Z-value for initial translate3d
 CSS declaration.
 
-**Kind**: instance property of <code>[TabView](#TabView)</code>
+**Kind**: instance property of [<code>TabView</code>](#TabView)
 <a name="View+supportsBackGesture"></a>
 
 ### tabView.supportsBackGesture : <code>boolean</code>
 Determines whether the view should support back gestures to
 go back in history of a [ViewManager](#ViewManager).
 
-**Kind**: instance property of <code>[TabView](#TabView)</code>
+**Kind**: instance property of [<code>TabView</code>](#TabView)
 <a name="View+hasSidebar"></a>
 
 ### tabView.hasSidebar : <code>boolean</code>
@@ -1501,13 +1452,13 @@ Determines whether the view allows swipe / drag gestures to reveal an
 associated sidebar. This lets the view manager orchestrate the touch gestures
 for revealing the sidebar menu.
 
-**Kind**: instance property of <code>[TabView](#TabView)</code>
+**Kind**: instance property of [<code>TabView</code>](#TabView)
 <a name="Component+id"></a>
 
 ### tabView.id ⇒ <code>string</code>
 The auto-generated, unique id of the [Component](#Component).
 
-**Kind**: instance property of <code>[TabView](#TabView)</code>
+**Kind**: instance property of [<code>TabView</code>](#TabView)
 <a name="Component+el"></a>
 
 ### tabView.el ⇒ <code>HTMLElement</code>
@@ -1517,17 +1468,17 @@ returns the `HTMLElement` if so. If the component hasn't been rendered
 yet, it looks for the element in the DOM. If it's still not yet in the
 DOM, it renders the element to a DOM element and returns it accordingly.
 
-**Kind**: instance property of <code>[TabView](#TabView)</code>
+**Kind**: instance property of [<code>TabView</code>](#TabView)
 <a name="TabView+mappings"></a>
 
 ### tabView.mappings : <code>enum</code>
 Dom mappings.
 
-**Kind**: instance enum of <code>[TabView](#TabView)</code>
+**Kind**: instance enum of [<code>TabView</code>](#TabView)
 <a name="TabView+onItemTap"></a>
 
 ### tabView.onItemTap(e)
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1538,7 +1489,7 @@ Dom mappings.
 ### tabView.activateItem(index)
 Adds active class to item.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1549,7 +1500,7 @@ Adds active class to item.
 ### tabView.activateItemByName(name)
 Activates a tab bar item with a given name. If an item for the given the name isn't found, does nothing.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1560,11 +1511,11 @@ Activates a tab bar item with a given name. If an item for the given the name is
 ### tabView.deactivateActiveItem()
 Removes active class of active item.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 <a name="TabView+template_items"></a>
 
-### tabView.template_items() ⇒ <code>string</code>
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+### tabView.template\_items() ⇒ <code>string</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 **Returns**: <code>string</code> - Template for tab bar items.
 <a name="Component+render"></a>
 
@@ -1573,7 +1524,7 @@ Renders the [Component](#Component) into a given parent DOM element and returns
 the result. May be called with an optional index to indicate where the
 DOM element of this [Component](#Component) should be inserted in the parent.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 **Returns**: <code>boolean</code> - Whether the component is rendered. Note that it might
 have already been rendered, not as a direct result of this call to
 [component.render()](#Component+render).
@@ -1593,8 +1544,8 @@ template of this component is inserted into the DOM.
 Subclasses should override this method for tasks that should be done
 when the [Component](#Component) is in the document.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
-**Overrides**: <code>[onAfterRender](#Component+onAfterRender)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
+**Overrides**: [<code>onAfterRender</code>](#Component+onAfterRender)
 <a name="View+onActivation"></a>
 
 ### tabView.onActivation()
@@ -1605,7 +1556,7 @@ either `pull`ed or set as the current view using
 Subclasses should override this method for tasks that should be done
 when the View is in viewport, such as updating information, etc.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 <a name="Component+template"></a>
 
 ### tabView.template() ⇒ <code>string</code>
@@ -1616,8 +1567,8 @@ A template can also contain another [Component](#Component) directly, as in the
 example below. This is a very handy way of rendering component
 hierarchies.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
-**Overrides**: <code>[template](#Component+template)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
+**Overrides**: [<code>template</code>](#Component+template)
 **Example**
 ```js
 template() {
@@ -1633,12 +1584,12 @@ template() {
 ```
 <a name="Component+tagExtension_"></a>
 
-### tabView.tagExtension_()
+### tabView.tagExtension\_()
 Provides template for populating the `id` field of a component.
 
 Should not be overridden.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 **Access**: protected
 <a name="Component+toString"></a>
 
@@ -1653,7 +1604,7 @@ actual [Component](#Component) instance. In other words, one can't move a
 [Component](#Component) instance from a parent to a new parent simply by using
 its template in the new parent.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 <a name="Component+$$"></a>
 
 ### tabView.$$(selector) ⇒ <code>Array.&lt;!Element&gt;</code>
@@ -1662,7 +1613,7 @@ Given a query selector, returns an array of child `Element`s of this
 wrapper around `el.querySelectorAll`, and conveniently returns an array
 instead of a `NodeList`, so all array operations work.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 **Returns**: <code>Array.&lt;!Element&gt;</code> - The list of child `Element`s or an empty list
 
 | Param | Type | Description |
@@ -1677,7 +1628,7 @@ Given a query selector, returns the first child `Element` of this
 [Component](#Component) hasn't been rendered yet. This is a wrapper around
 `el.querySelector`.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -1698,4 +1649,4 @@ The base implementation here removes all event listeners attached to this
 [ComponentManager](ComponentManager). Finally, it removes the DOM element from the
 document.
 
-**Kind**: instance method of <code>[TabView](#TabView)</code>
+**Kind**: instance method of [<code>TabView</code>](#TabView)
